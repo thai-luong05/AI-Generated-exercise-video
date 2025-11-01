@@ -1,24 +1,31 @@
-import { createTheme, Navbar, NavbarBrand, NavbarCollapse, NavbarLink, NavbarToggle } from "flowbite-react";
-import { User } from "lucide-react";
+import { createTheme, Dropdown, DropdownItem, Navbar, NavbarBrand, NavbarCollapse, NavbarLink, NavbarToggle } from "flowbite-react";
+import { LogOut, Settings, User } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 const navbarTheme = createTheme({
   navbar: {
     root: {
-      base: "shadow-md",
+      base: "py-4 border border-gray-400",
     },
     brand: {
-      base: "text-lg font-semibold hover:text-blue-600 cursor-pointer"
+      base: "text-lg font-semibold hover:text-primary-600 cursor-pointer"
     },
     link: {
-      base: "text-lg font-semibold hover:text-blue-600 cursor-pointer",
-      active: { 
-        on: "font-bold", 
-        off: "" 
-      },
+      base: "text-lg font-semibold hover:text-primary-600 cursor-pointer",
+      active: {
+        on: "",
+        off: "text-black"
+      }
     },
     toggle: {
-      base: "text-black hover:bg-black hover:text-blue-600 focus:ring-black",
+      base: "text-black hover:text-primary-600 focus:ring-transparent"
+    }
+  },
+  dropdown: {
+    floating: {
+      item: {
+        base: "text-black hover:text-white hover:!bg-primary-600"
+      }
     }
   }
 });
@@ -31,13 +38,7 @@ export function AppNavbar() {
     { to: "/user/my-workouts", label: "My Workouts" },
     { to: "/user/schedule", label: "Schedule" },
     { to: "/user/analytics", label: "Analytics" },
-    { to: "/user/library", label: "Library" },
-    { to: "/user/account", label: (
-      <>
-        <User className="hidden md:inline"/>
-        <span className="md:hidden">Account</span>
-      </>
-    )}
+    { to: "/user/library", label: "Library" }
   ];
 
   return (
@@ -50,10 +51,30 @@ export function AppNavbar() {
         Home
       </NavbarBrand>
 
-      <NavbarToggle/>
+      <div className="flex items-center order-1 md:order-2">
+        <NavbarToggle className="ml-auto" />
 
-      <NavbarCollapse>
-        {/* Links */}
+        {/* User dropdown */}
+        <Dropdown
+          theme={navbarTheme.dropdown}
+          dismissOnClick={true}
+          renderTrigger={() => <User className="ml-6 cursor-pointer hover:text-blue-600" />}
+        >
+          <DropdownItem
+            icon={Settings}
+          >
+            Settings
+          </DropdownItem>
+          <DropdownItem
+            icon={LogOut}
+          >
+            Logout
+          </DropdownItem>
+        </Dropdown>
+      </div>
+
+      {/* Links */}
+      <NavbarCollapse className="md:ml-auto order-2 md:order-1">
         {links.map((link) => (
           <NavbarLink 
             key={link.to}
