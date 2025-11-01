@@ -2,23 +2,23 @@ import { createTheme, Navbar, NavbarBrand, NavbarCollapse, NavbarLink, NavbarTog
 import { User } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 
-export const navbarTheme = createTheme({
+const navbarTheme = createTheme({
   navbar: {
     root: {
-      base: " w-full fixed top-0 left-0 !bg-white shadow-md list-none",
+      base: "shadow-md",
     },
     brand: {
-      base: "text-xl font-semibold hover:!text-blue-600 cursor-pointer"
+      base: "text-lg font-semibold hover:text-blue-600 cursor-pointer"
     },
     link: {
-      base: "!bg-white text-xl !text-black font-semibold hover:!text-blue-600 cursor-pointer",
+      base: "text-lg font-semibold hover:text-blue-600 cursor-pointer",
       active: { 
-        on: "font-bold underline decoration-2 underline-offset-6", 
-        off: "!text-black hover:!text-blue-600" 
+        on: "font-bold", 
+        off: "" 
       },
     },
     toggle: {
-      base: "!text-black hover:!bg-black hover:!text-blue-600 focus:!ring-black",
+      base: "text-black hover:bg-black hover:text-blue-600 focus:ring-black",
     }
   }
 });
@@ -41,10 +41,10 @@ export function AppNavbar() {
   ];
 
   return (
-    <Navbar theme={navbarTheme.navbar}>
+    <Navbar theme={navbarTheme.navbar} className="w-full fixed top-0 left-0">
       {/* Home */}
       <NavbarBrand 
-        as={"div"}
+        as={"a"}
         onClick={() => navigate("/")}
       >
         Home
@@ -56,12 +56,12 @@ export function AppNavbar() {
         {/* Links */}
         {links.map((link) => (
           <NavbarLink 
-              key={link.to}
-              active={pathname === link.to}
-              onClick={() => navigate(link.to)}
-            >
-              {link.label}
-            </NavbarLink>
+            key={link.to}
+            active={pathname === link.to}
+            onClick={() => navigate(link.to)}
+          >
+            {link.label}
+          </NavbarLink>
         ))}
       </NavbarCollapse>
     </Navbar>
