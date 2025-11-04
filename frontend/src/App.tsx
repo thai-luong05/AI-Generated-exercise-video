@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import HomeNewUser from "./pages/HomeNewUser";
 import Login from "./pages/Login";
 import Form from "./pages/Form";
+import ExerciseLibrary from "./pages/ExerciseLibrary";
 
 function App() {
   return (
@@ -13,9 +14,10 @@ function App() {
       {/* Application  */}
       
         <Routes>
-          <Route path="/" element={<HomeNewUser />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/form" element={<Form />} />
+          <Route path="/" Component={HomeNewUser} />
+          <Route path="/login" Component={Login} />
+          <Route path="/form" Component={Form} />
+          <Route path="/user/library" Component={ExerciseLibrary} />
         </Routes>
       
     </>
