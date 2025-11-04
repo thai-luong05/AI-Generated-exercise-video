@@ -1,4 +1,3 @@
-import './App.css'
 import { ThemeInit } from "../.flowbite-react/init";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import HomeNewUser from "./pages/HomeNewUser";
