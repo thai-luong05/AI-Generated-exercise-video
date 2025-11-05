@@ -4,6 +4,9 @@ import HomeNewUser from "./pages/HomeNewUser";
 import Login from "./pages/Login";
 import Form from "./pages/Form";
 import ExerciseLibrary from "./pages/ExerciseLibrary";
+import ExerciseLibraryDetail from "./pages/ExerciseLibraryDetail";
+import HomeLoggedIn from "./pages/HomeLoggedIn";
+import WorkoutVideoPlayer from "./pages/WorkoutVideoPlayer";
 
 function App() {
   return (
@@ -18,6 +21,9 @@ function App() {
           <Route path="/login" Component={Login} />
           <Route path="/form" Component={Form} />
           <Route path="/user/library" Component={ExerciseLibrary} />
+          <Route path="/user/library/detailexample" Component={ExerciseLibraryDetail} />
+          <Route path="/loggedin" Component={HomeLoggedIn} />
+          <Route path="/user/library/videoplayer" Component={WorkoutVideoPlayer} />
         </Routes>
       
     </>
