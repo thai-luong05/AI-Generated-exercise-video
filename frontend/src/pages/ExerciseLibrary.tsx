@@ -17,7 +17,7 @@ const exerciseLibraryTheme = createTheme({
   }
 });
 
-const ExerciseLibrary: React.FC = () => {
+const ExerciseLibrary = () => {
   const [filter, setFilter] = useState("all");
 
   const exercises = [

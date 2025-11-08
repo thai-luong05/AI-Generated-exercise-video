@@ -7,6 +7,7 @@ import ExerciseLibrary from "./pages/ExerciseLibrary";
 import ExerciseLibraryDetail from "./pages/ExerciseLibraryDetail";
 import HomeLoggedIn from "./pages/HomeLoggedIn";
 import WorkoutVideoPlayer from "./pages/WorkoutVideoPlayer";
+import Workouts from "./pages/Workouts";
 
 function App() {
   return (
@@ -24,6 +25,7 @@ function App() {
           <Route path="/user/library/detailexample" Component={ExerciseLibraryDetail} />
           <Route path="/loggedin" Component={HomeLoggedIn} />
           <Route path="/user/library/videoplayer" Component={WorkoutVideoPlayer} />
+          <Route path="/user/workouts" Component={Workouts} />
         </Routes>
       
     </>

@@ -35,7 +35,7 @@ export function AppNavbar() {
   const { pathname } = useLocation();
   
   const links = [
-    { to: "/user/my-workouts", label: "My Workouts" },
+    { to: "/user/workouts", label: "My Workouts" },
     { to: "/user/schedule", label: "Schedule" },
     { to: "/user/analytics", label: "Analytics" },
     { to: "/user/library", label: "Library" }
