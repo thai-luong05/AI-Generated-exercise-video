@@ -5,7 +5,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 const navbarTheme = createTheme({
   navbar: {
     root: {
-      base: "py-4 border border-gray-400",
+      base: "py-4 border border-gray-400 z-50",
     },
     brand: {
       base: "text-lg font-semibold hover:text-primary-600 cursor-pointer"

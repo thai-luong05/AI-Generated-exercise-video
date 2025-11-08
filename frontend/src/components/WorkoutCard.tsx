@@ -6,7 +6,7 @@ const workoutCardTheme = createTheme({
   card: {
     root: {
       base: "max-w-sm text-center text-lg font-semibold border-gray-400 !shadow-none",
-      children: "p-0 px-4"
+      children: "h-15 p-0 px-4",
     }
   }
 });
@@ -27,7 +27,7 @@ const WorkoutCard = (props: WorkoutCardProps) => {
     <Card theme={workoutCardTheme.card}
       renderImage={() => 
         <div 
-          className="relative w-full h-80 rounded-t-lg overflow-hidden cursor-pointer"
+          className="relative w-full h-45 rounded-t-lg overflow-hidden cursor-pointer"
           onClick={props.onClick}
         >
           <img
@@ -49,7 +49,7 @@ const WorkoutCard = (props: WorkoutCardProps) => {
     >      
 
       {/* Title and Like Section */}
-      <div className="flex justify-between">
+      <div className="flex justify-between mt-auto pb-4">
         <p 
           className="text-xl font-semibold text-gray-900 hover:text-blue-600 cursor-pointer"
           onClick={props.onClick}
