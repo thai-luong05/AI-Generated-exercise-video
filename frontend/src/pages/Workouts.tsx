@@ -25,36 +25,36 @@ const Workouts = () => {
 
   return (
     <div className="min-h-screen">
-        <nav>
-          <AppNavbar />
-        </nav>
+      <nav>
+        <AppNavbar />
+      </nav>
 
-        <main className="max-w-7xl mx-auto p-8 pt-20 px-6 sm:px-10 lg:px-16">
-          <div className="flex items-center justify-between mb-6">
-            <h1 className="text-xl font-semibold">
-              Your Workouts
-            </h1>
+      <main className="max-w-7xl mx-auto mt-20 px-6 sm:px-10 lg:px-16">
+        <div className="flex items-center justify-between mb-6">
+          <h1 className="text-xl font-semibold">
+            Your Workouts
+          </h1>
 
-            {/* Create Workout */}
-            <Button theme={workoutsTheme.button}>+ Create</Button>
-          </div>
-
-          {/* Exercise Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-6">
-            {workouts.map((workout, index) => (
-              <WorkoutCard
-                key={index}
-                workoutLabel={workout.workoutLabel}
-                imgSrc={workout.imgSrc}
-                imgAlt={workout.imgAlt}
-                isLiked={workout.isLiked}
-                onClick={workout.onClick}
-              >
-                {workout.workoutLabel}
-              </WorkoutCard>
-            ))}
+          {/* Create Workout */}
+          <Button theme={workoutsTheme.button}>+ Create</Button>
         </div>
-        </main>
+
+        {/* Exercise Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-6">
+          {workouts.map((workout, index) => (
+            <WorkoutCard
+              key={index}
+              workoutLabel={workout.workoutLabel}
+              imgSrc={workout.imgSrc}
+              imgAlt={workout.imgAlt}
+              isLiked={workout.isLiked}
+              onClick={workout.onClick}
+            >
+              {workout.workoutLabel}
+            </WorkoutCard>
+          ))}
+        </div>
+      </main>
     </div>
   )
 }
