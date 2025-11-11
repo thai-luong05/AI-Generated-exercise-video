@@ -66,7 +66,7 @@ const WorkoutCreationAIForm = () => {
           theme={workoutCreationFormTheme.select}
           onChange={(e) => setWorkoutFocusOptions(e.target.value)}
         >
-          <option disabled>-</option>
+          <option selected disabled>-</option>
           {Object.entries(WorkoutFocusOptions).map(([key, value]) => (
             <option key={key}>{value}</option>
           ))}
@@ -87,7 +87,7 @@ const WorkoutCreationAIForm = () => {
           theme={workoutCreationFormTheme.select}
           onChange={(e) => setWorkoutIntensityOptions(e.target.value)}
         >
-          <option disabled>-</option>
+          <option selected disabled>-</option>
           {Object.entries(WorkoutIntensityOptions).map(([key, value]) => (
             <option key={key}>{value}</option>
           ))}
@@ -108,7 +108,7 @@ const WorkoutCreationAIForm = () => {
           theme={workoutCreationFormTheme.select}
           onChange={(e) => setWorkoutDurationOptions(e.target.value)}
         >
-          <option disabled>-</option>
+          <option selected disabled>-</option>
           {Object.entries(WorkoutDurationOptions).map(([key, value]) => (
             <option key={key}>{value}</option>
           ))}
@@ -129,7 +129,7 @@ const WorkoutCreationAIForm = () => {
           theme={workoutCreationFormTheme.select}
           onChange={(e) => setWorkoutFrequencyOptions(e.target.value)}
         >
-          <option disabled>-</option>
+          <option selected disabled>-</option>
           {Object.entries(WorkoutFrequencyOptions).map(([key, value]) => (
             <option key={key}>{value}</option>
           ))}
@@ -150,7 +150,7 @@ const WorkoutCreationAIForm = () => {
           theme={workoutCreationFormTheme.select}
           onChange={(e) => setWorkoutEquipmentOptions(e.target.value)}
         >
-          <option disabled>-</option>
+          <option selected disabled>-</option>
           {Object.entries(WorkoutEquipmentOptions).map(([key, value]) => (
             <option key={key}>{value}</option>
           ))}
