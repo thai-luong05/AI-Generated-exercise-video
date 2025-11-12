@@ -2,11 +2,12 @@ import AppNavbar from '../components/AppNavbar';
 import { Button } from 'flowbite-react/components/Button';
 import { createTheme } from 'flowbite-react';
 import WorkoutCard, { type WorkoutCardProps } from '../components/WorkoutCard';
+import { useNavigate } from 'react-router-dom';
 
 const workoutsTheme = createTheme({
   button: {
     color: {
-      default: "text-lg bg-black text-white hover:bg-gray-800"
+      default: "text-lg bg-black text-white hover:bg-gray-800 cursor-pointer"
     }
   }
 });
@@ -23,6 +24,8 @@ const Workouts = () => {
     { workoutLabel: "Workout 5", imgSrc: "https://images.pexels.com/photos/4348637/pexels-photo-4348637.jpeg", imgAlt: "", isLiked: false, onClick: () => { } },
   ];
 
+  const navigate = useNavigate();
+
   return (
     <div className="min-h-screen">
       <nav>
@@ -36,7 +39,12 @@ const Workouts = () => {
           </h1>
 
           {/* Create Workout */}
-          <Button theme={workoutsTheme.button}>+ Create</Button>
+          <Button 
+            theme={workoutsTheme.button}
+            onClick={() => {navigate("/user/workouts/create")}}
+          >
+            + Create
+          </Button>
         </div>
 
         {/* Exercise Grid */}
